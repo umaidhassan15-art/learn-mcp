@@ -1,0 +1,16 @@
+{
+  // The Worker's name, and so its URL: https://learn-mcp-step-03.<your-subdomain>.workers.dev
+  "name": "learn-mcp-step-03",
+  "main": "src/index.ts",
+  // The step was created on 2026-12-23 (UTC), but the pinned workerd runtime
+  // used by local dev and tests only knows dates up to 2026-12-22, so we use
+  // the newest date it supports. No nodejs_compat flag:
+  // Node.js compatibility is on by default for dates from 2026-08-04.
+  "compatibility_date": "2026-12-22",
+  "observability": { "enabled": true },
+  // Where the notes live. KV is shared by every copy of the Worker, unlike the
+  // Worker's own memory. The id is not a secret: it only works with this
+  // account's credentials. Created with:
+  //   npx wrangler kv namespace create learn-mcp-step-03-notes
+  "kv_namespaces": [{ "binding": "NOTES", "id": "c805cd39b51b4819aa401f8728a55c2d" }]
+}
